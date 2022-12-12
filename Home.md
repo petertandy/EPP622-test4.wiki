@@ -12,3 +12,14 @@ The experimental design behind this data is as follows:
 * 2 Apricot Cultivars (Badami & Bergeron)
 * 2 Time Points (400 cold hours & 800 cold hours)
 * 3 Biological Replicates (referred to as "clones")
+
+To follow along with this experiment and to generate the results yourself, clone this repository and follow the prompts ("If you are following along...") as they appear.
+
+## Section 1
+### DESeq2 applied to STAR
+From the [Bioconductor entry](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) for the library, DESeq2 "[e]stimates variance-mean dependence in count data from high-throughput sequencing assays and test for differential expression based on a model using the negative binomial distribution." We will run these tests in order to extract meaningful relationships between the gene counts and our experiment's variables.
+
+If you are following along, first navigate to 1_DESeq2_star and execute [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/0_star_count_reformat.sh). This script reformats the output of the original STAR data to prepare it for analysis by DESeq2.
+
+If you are following along, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repo, so it is not strictly necessary to run this step to run the downstream steps.
+
