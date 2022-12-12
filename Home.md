@@ -65,3 +65,36 @@ Values are counts of genes in a given category.
 |**Cold Hours** (800 vs 400)|3438|2616|
 |**Cultivar** (Bergeron vs Badami)|2647|2117|
 
+## Section 4
+### Shared genes in similar datasets
+In this section, we will compare DESeq2 STAR to DESeq2 Salmon, and DESeq2 STAR to edgeR STAR. The former sections produced data on which genes appeared to be up- or downregulated for our variables. In this section, those lists of genes are compared to each other to determine how much the different approaches agree as to which genes are up- or downregulated.
+
+If you are following along, navigate to 4_shared_genes/ and execute the bash script [0_gather_gene_data.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/0_gather_gene_data.sh). This script actually only copies the relevant results from previous sections.
+
+If you are following along, now execute the R script [1_compare_results.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/1_compare_results.r). This script imports the results of the former tests and compares the genes identified to determine which genes are shared in the different analyses. For the results of your local analysis, view the contents of [shared_DESeq2_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/shared_DESeq2_summary.csv) and [shared_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/shared_star_summary.csv).
+
+<u>Genes shared in DESeq2 analysis of STAR and Salmon data</u>
+
+Values are counts of the number of genes in the category
+||Upregulated|Downregulated|
+|:---:|:---:|:---:|
+|**Cold Hours** (800 vs 400)|3675|2854|
+|**Cultivar** (Bergeron vs Badami)|2868|2241|
+
+ 
+
+<u>Genes shared in STAR data analyzed with DESeq2 and edgeR</u>
+
+Values are counts of the number of genes in the category
+||Upregulated|Downregulated|
+|:---:|:---:|:---:|
+|**Cold Hours** (800 vs 400)|3249|2605|
+|**Cultivar** (Bergeron vs Badami)|2469|2095|
+
+ Here we can see that in STAR data, edgeR's results are mostly found within DESeq2's:
+* Cold Hours Upregulated: **3249/3438 (94.5%)** of genes from edgeR were found in the **4224** genes from DESeq2.
+* Cold Hours Downregulated: **2605/2616 (99.5%)** of genes from edgeR were found in the **3348** genes from DESeq2.
+* Cultivar Upregulated: **2469/2647 (93.2%)** of genes from edgeR were found in the **3601** genes from DESeq2.
+* Cultivar Downregulated: **2095/2117 (98.9%)** of genes from edgeR were found in the **2770** genes from DESeq2.
+
+DESeq2 reported much higher (22-36%) numbers of genes for every category.
