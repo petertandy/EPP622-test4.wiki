@@ -22,7 +22,7 @@ _If you are following along_, first navigate to the 1_DESeq2_star/ folder and ex
 
 _If you are following along_, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repository, so it is not strictly necessary to run this step to run the downstream steps.To see the results of your script, examine the file [DESeq2_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/DESeq2_star_summary.csv) now having been overwritten with your local results.
 
-In this context, upregulation for the "Cold Hours" category is a gene upregulated in the 800 cold hours compared to the 400 cold hours samples. Upregulation in the "Cultivar" category is a gene upregulated in the Bergeron cultivar samples compared to the Badami cultivar samples.
+In this table, and for the rest of this project, upregulation for the "Cold Hours" category is a gene upregulated in the 800 cold hours compared to the 400 cold hours samples. Upregulation in the "Cultivar" category is a gene upregulated in the Bergeron cultivar samples compared to the Badami cultivar samples.
 
 <u>DESeq2 applied to STAR data</u>
 
