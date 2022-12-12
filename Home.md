@@ -16,10 +16,10 @@ The experimental design behind this data is as follows:
 To follow along with this experiment and to generate the results yourself, clone this repository and follow the prompts ("If you are following along...") as they appear.
 
 ## Section 1
-### DESeq2 applied to STAR
+### DESeq2 applied to STAR data
 From the [Bioconductor entry](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) for the library, DESeq2 "[e]stimates variance-mean dependence in count data from high-throughput sequencing assays and test for differential expression based on a model using the negative binomial distribution." We will run these tests in order to extract meaningful relationships between the gene counts and our experiment's variables.
 
-If you are following along, first navigate to 1_DESeq2_star and execute [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/0_star_count_reformat.sh). This script reformats the output of the original STAR data to prepare it for analysis by DESeq2.
+If you are following along, first navigate to the 1_DESeq2_star/ folder and execute [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/0_star_count_reformat.sh). This script reformats the output of the original STAR data to prepare it for analysis by DESeq2.
 
 If you are following along, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repository, so it is not strictly necessary to run this step to run the downstream steps.
 
@@ -29,3 +29,16 @@ In this context, upregulation for the "Cold Hours" category is a gene upregulate
 |Cold Hours (800 vs 400)|4224|3348|
 |Cultivar (Bergeron vs Badami)|3601|2770|
 
+## Section 2
+### DESeq2 applied to Salmon data
+In this section, we will apply the same kind of tests to the data derived from Salmon's transcript-level quantification estimates.
+
+If you are following along, navigate to the 2_DESeq2_salmon/ folder and execute [0_collect_quant_data.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/0_collect_quant_data.sh). Part of this script decompresses the GZipped GFF3 file in 0_raw_data/. To follow along with the rest of this section, make sure to run this script.
+
+If you are following along, next execute the R script [1_DESeq2_salmon.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/1_DESeq2_salmon.r). If you are using RStudio, make sure to set the current working directory to the same directory as the file.
+
+This section is very similar to the previous section: DESeq2 is applied to the Salmon data.
+||Upregulated|Downregulated|
+|:---:|:---:|:---:|
+|**Cold Hours** (800 vs 400)|3986|3076|
+|**Cultivar** (Bergeron vs Badami)|3318|2546|
