@@ -12,15 +12,15 @@ The experimental design behind this data is as follows:
 * 2 Time Points (400 cold hours & 800 cold hours)
 * 3 Biological Replicates (referred to as "clones")
 
-To follow along with this experiment and to generate the results yourself, clone this repository and follow the prompts ("If you are following along...") as they appear.
+Please follow the links to individual scripts to see inline comments about the ins-and-outs of their operation. To follow along with this experiment and to generate the results yourself, clone this repository and follow the prompts ("_If you are following along..._") as they appear.
 
 ## Section 1
 ### DESeq2 applied to STAR data
 From the [Bioconductor entry](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) for the library, DESeq2 "[e]stimates variance-mean dependence in count data from high-throughput sequencing assays and test for differential expression based on a model using the negative binomial distribution." We will run these tests in order to extract meaningful relationships between the gene counts and our experiment's variables.
 
-If you are following along, first navigate to the 1_DESeq2_star/ folder and execute [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/0_star_count_reformat.sh). This script reformats the output of the original STAR data to prepare it for analysis by DESeq2.
+_If you are following along_, first navigate to the 1_DESeq2_star/ folder and execute [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/0_star_count_reformat.sh). This script reformats the output of the original STAR data to prepare it for analysis by DESeq2.
 
-If you are following along, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repository, so it is not strictly necessary to run this step to run the downstream steps.To see the results of your script, examine the file [DESeq2_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/DESeq2_star_summary.csv) now having been overwritten with your local results.
+_If you are following along_, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repository, so it is not strictly necessary to run this step to run the downstream steps.To see the results of your script, examine the file [DESeq2_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/DESeq2_star_summary.csv) now having been overwritten with your local results.
 
 In this context, upregulation for the "Cold Hours" category is a gene upregulated in the 800 cold hours compared to the 400 cold hours samples. Upregulation in the "Cultivar" category is a gene upregulated in the Bergeron cultivar samples compared to the Badami cultivar samples.
 
@@ -36,9 +36,9 @@ Values are counts of genes in a given category.
 ### DESeq2 applied to Salmon data
 In this section, we will apply the same kind of tests to the data derived from Salmon's transcript-level quantification estimates.
 
-If you are following along, navigate to the 2_DESeq2_salmon/ folder and execute [0_collect_quant_data.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/0_collect_quant_data.sh). Part of this script decompresses the GZipped GFF3 file in 0_raw_data/. To follow along with the rest of this section, make sure to run this script.
+_If you are following along_, navigate to the 2_DESeq2_salmon/ folder and execute [0_collect_quant_data.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/0_collect_quant_data.sh). Part of this script decompresses the GZipped GFF3 file in 0_raw_data/. To follow along with the rest of this section, make sure to run this script.
 
-If you are following along, next execute the R script [1_DESeq2_salmon.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/1_DESeq2_salmon.r). If you are using RStudio, make sure to set the current working directory to the same directory as the file. To see the results of your script, examine the file [DESeq2_salmon_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/DESeq2_salmon_summary.csv) now having been overwritten with your local results.
+_If you are following along_, next execute the R script [1_DESeq2_salmon.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/1_DESeq2_salmon.r). If you are using RStudio, make sure to set the current working directory to the same directory as the file. To see the results of your script, examine the file [DESeq2_salmon_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/DESeq2_salmon_summary.csv) now having been overwritten with your local results.
 
 <u>DESeq2 applied to Salmon data</u>
 
@@ -53,9 +53,9 @@ Values are counts of genes in a given category.
 
 According to the [Bioconductor page](https://bioconductor.org/packages/release/bioc/html/edgeR.html) for the package, edgeR "[i]mplements a range of statistical methodology based on the negative binomial distributions, including empirical Bayes estimation, exact tests, generalized linear models and quasi-likelihood tests." We will make use of this package to perform quasi-likelihood tests to extract the same kind of information as the previous sections.
 
-If you are following along, navigate to 3_edgeR_star/ and execute the bash script [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/0_star_count_reformat.sh). This script reformats the original STAR data for use by edgeR.
+_If you are following along_, navigate to 3_edgeR_star/ and execute the bash script [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/0_star_count_reformat.sh). This script reformats the original STAR data for use by edgeR.
 
-If you are following along, next execute the R script [1_edgeR_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/1_edgeR_star.r) in the same directory. If you are using RStudio, make sure to set the working directory to the location of the source file.To see the results of your script, examine the file [edgeR_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/edgeR_star_summary.csv) now having been overwritten with your local results.
+_If you are following along_, next execute the R script [1_edgeR_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/1_edgeR_star.r) in the same directory. If you are using RStudio, make sure to set the working directory to the location of the source file.To see the results of your script, examine the file [edgeR_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/edgeR_star_summary.csv) now having been overwritten with your local results.
 
 <u>edgeR applied to STAR data</u>
 
@@ -69,9 +69,9 @@ Values are counts of genes in a given category.
 ### Shared genes in similar datasets
 In this section, we will compare DESeq2 STAR to DESeq2 Salmon, and DESeq2 STAR to edgeR STAR. The former sections produced data on which genes appeared to be up- or downregulated for our variables. In this section, those lists of genes are compared to each other to determine how much the different approaches agree as to which genes are up- or downregulated.
 
-If you are following along, navigate to 4_shared_genes/ and execute the bash script [0_gather_gene_data.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/0_gather_gene_data.sh). This script actually only copies the relevant results from previous sections.
+_If you are following along_, navigate to 4_shared_genes/ and execute the bash script [0_gather_gene_data.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/0_gather_gene_data.sh). This script actually only copies the relevant results from previous sections.
 
-If you are following along, now execute the R script [1_compare_results.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/1_compare_results.r). This script imports the results of the former tests and compares the genes identified to determine which genes are shared in the different analyses. For the results of your local analysis, view the contents of [shared_DESeq2_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/shared_DESeq2_summary.csv) and [shared_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/shared_star_summary.csv).
+_If you are following along_, now execute the R script [1_compare_results.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/1_compare_results.r). This script imports the results of the former tests and compares the genes identified to determine which genes are shared in the different analyses. For the results of your local analysis, view the contents of [shared_DESeq2_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/shared_DESeq2_summary.csv) and [shared_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/4_shared_genes/shared_star_summary.csv).
 
 <u>Genes shared in DESeq2 analysis of STAR and Salmon data</u>
 
