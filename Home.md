@@ -20,13 +20,13 @@ From the [Bioconductor entry](https://bioconductor.org/packages/release/bioc/htm
 
 If you are following along, first navigate to the 1_DESeq2_star/ folder and execute [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/0_star_count_reformat.sh). This script reformats the output of the original STAR data to prepare it for analysis by DESeq2.
 
-If you are following along, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repository, so it is not strictly necessary to run this step to run the downstream steps.
+If you are following along, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repository, so it is not strictly necessary to run this step to run the downstream steps.To see the results of your script, examine the file [DESeq2_star_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/DESeq2_star_summary.csv) now having been overwritten with your local results.
 
 In this context, upregulation for the "Cold Hours" category is a gene upregulated in the 800 cold hours compared to the 400 cold hours samples. Upregulation in the "Cultivar" category is a gene upregulated in the Bergeron cultivar samples compared to the Badami cultivar samples.
 | | Upregulated | Downregulated |
 |:---:|:---:|:---:|
-|Cold Hours (800 vs 400)|4224|3348|
-|Cultivar (Bergeron vs Badami)|3601|2770|
+|**Cold Hours** (800 vs 400)|4224|3348|
+|**Cultivar** (Bergeron vs Badami)|3601|2770|
 
 ## Section 2
 ### DESeq2 applied to Salmon data
@@ -34,10 +34,20 @@ In this section, we will apply the same kind of tests to the data derived from S
 
 If you are following along, navigate to the 2_DESeq2_salmon/ folder and execute [0_collect_quant_data.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/0_collect_quant_data.sh). Part of this script decompresses the GZipped GFF3 file in 0_raw_data/. To follow along with the rest of this section, make sure to run this script.
 
-If you are following along, next execute the R script [1_DESeq2_salmon.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/1_DESeq2_salmon.r). If you are using RStudio, make sure to set the current working directory to the same directory as the file.
+If you are following along, next execute the R script [1_DESeq2_salmon.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/1_DESeq2_salmon.r). If you are using RStudio, make sure to set the current working directory to the same directory as the file. To see the results of your script, examine the file [DESeq2_salmon_summary.csv](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/2_DESeq2_salmon/DESeq2_salmon_summary.csv) now having been overwritten with your local results.
 
 This section is very similar to the previous section: DESeq2 is applied to the Salmon data.
 ||Upregulated|Downregulated|
 |:---:|:---:|:---:|
 |**Cold Hours** (800 vs 400)|3986|3076|
 |**Cultivar** (Bergeron vs Badami)|3318|2546|
+
+## Section 3
+### edgeR applied to STAR data
+
+According to the [Bioconductor page](https://bioconductor.org/packages/release/bioc/html/edgeR.html) for the package, edgeR "[i]mplements a range of statistical methodology based on the negative binomial distributions, including empirical Bayes estimation, exact tests, generalized linear models and quasi-likelihood tests." We will make use of this package to perform quasi-likelihood tests to extract the same kind of information as the previous sections.
+
+If you are following along, navigate to 3_edgeR_star/ and execute the bash script [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/0_star_count_reformat.sh). This script reformats the original STAR data for use by edgeR.
+
+If you are following along, next execute the R script [1_edgeR_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/3_edgeR_star/1_edgeR_star.r) in the same directory. If you are using RStudio, make sure to set the working directory to the location of the source file.
+
