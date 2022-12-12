@@ -75,13 +75,19 @@ If you are following along, now execute the R script [1_compare_results.r](https
 
 <u>Genes shared in DESeq2 analysis of STAR and Salmon data</u>
 
-Values are counts of the number of genes in the category
+Values are counts of the number of shared genes in the category
 ||Upregulated|Downregulated|
 |:---:|:---:|:---:|
 |**Cold Hours** (800 vs 400)|3675|2854|
 |**Cultivar** (Bergeron vs Badami)|2868|2241|
 
- 
+Here we can see that the two analyses have high similarity in their results:
+* Cold Hours Upregulated: **3675/3986 (92.1%)** of genes from Salmon were found in the **4224** genes from STAR.
+* Cold Hours Downregulated: **2854/3076 (92.7%)** of genes from Salmon were found in the **3348** genes from STAR.
+* Cultivar Upregulated: **2868/3318 (86.4%)** of genes from Salmon were found in the **3601** genes from STAR.
+* Cultivar Downregulated: **2241/2546 (88.0%)** of genes from Salmon were found in the **2770** genes from STAR.
+
+Both approaches produced a similar count of genes, though analysis from STAR data reported higher (5.9-8.7%) numbers of genes for every category. It appears that the two approaches produce quite similar results.
 
 <u>Genes shared in STAR data analyzed with DESeq2 and edgeR</u>
 
@@ -91,10 +97,10 @@ Values are counts of the number of genes in the category
 |**Cold Hours** (800 vs 400)|3249|2605|
 |**Cultivar** (Bergeron vs Badami)|2469|2095|
 
- Here we can see that in STAR data, edgeR's results are mostly found within DESeq2's:
+Here we see that the two analyses have a high degree of similarity in their results:
 * Cold Hours Upregulated: **3249/3438 (94.5%)** of genes from edgeR were found in the **4224** genes from DESeq2.
 * Cold Hours Downregulated: **2605/2616 (99.5%)** of genes from edgeR were found in the **3348** genes from DESeq2.
 * Cultivar Upregulated: **2469/2647 (93.2%)** of genes from edgeR were found in the **3601** genes from DESeq2.
 * Cultivar Downregulated: **2095/2117 (98.9%)** of genes from edgeR were found in the **2770** genes from DESeq2.
 
-DESeq2 reported much higher (22-36%) numbers of genes for every category.
+DESeq2 produced a much larger list of genes (22.8-30.8%) in each category. Depending on the goal of a project, this difference in volume may encourage a team to choose one approach over the other.
