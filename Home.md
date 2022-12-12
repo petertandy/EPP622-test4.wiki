@@ -21,5 +21,11 @@ From the [Bioconductor entry](https://bioconductor.org/packages/release/bioc/htm
 
 If you are following along, first navigate to 1_DESeq2_star and execute [0_star_count_reformat.sh](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/0_star_count_reformat.sh). This script reformats the output of the original STAR data to prepare it for analysis by DESeq2.
 
-If you are following along, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repo, so it is not strictly necessary to run this step to run the downstream steps.
+If you are following along, execute the R script [1_DESeq2_star.r](https://github.com/petertandy/EPP622-test4/blob/63d64ae49fa1da6f1a8e8650b433431f07737480/1_DESeq2_star/1_DESeq2_star.r). If you are using RStudio, make sure to set the working directory to the directory containing the script. The script will perform the first stage of analysis on the STAR data and produce files the downstream analysis needs. The results are already in this repository, so it is not strictly necessary to run this step to run the downstream steps.
+
+In this context, upregulation for the "Cold Hours" category is a gene upregulated in the 800 cold hours compared to the 400 cold hours samples. Upregulation in the "Cultivar" category is a gene upregulated in the Bergeron cultivar samples compared to the Badami cultivar samples.
+| | Upregulated | Downregulated |
+|:---:|:---:|:---:|
+|Cold Hours (800 vs 400)|4224|3348|
+|Cultivar (Bergeron vs Badami)|3601|2770|
 
